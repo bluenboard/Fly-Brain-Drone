@@ -1,0 +1,120 @@
+results from test.py
+--- RESULTS ---
+Sensor inputs:
+Left IR: 1
+Right IR: 0
+Front distance: 0
+
+Neural spike counts:
+Left DNp01: 44
+Right DNp01: 0
+
+Binary outputs:
+Left: 1
+Right: 0
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 1
+Right IR: 1
+Front distance: 0
+
+Neural spike counts:
+Left DNp01: 46
+Right DNp01: 43
+
+Binary outputs:
+Left: 1
+Right: 1
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 0
+Right IR: 1
+Front distance: 0
+
+Neural spike counts:
+Left DNp01: 2
+Right DNp01: 44
+
+Binary outputs:
+Left: 0
+Right: 1
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 0
+Right IR: 0
+Front distance: 1
+
+Neural spike counts:
+Left DNp01: 46
+Right DNp01: 43
+
+Binary outputs:
+Left: 1
+Right: 1
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 0
+Right IR: 0
+Front distance: 0
+
+Neural spike counts:
+Left DNp01: 1
+Right DNp01: 0
+
+Binary outputs:
+Left: 0
+Right: 0
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 1
+Right IR: 0
+Front distance: 1
+
+Neural spike counts:
+Left DNp01: 46
+Right DNp01: 43
+
+Binary outputs:
+Left: 1
+Right: 1
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 0
+Right IR: 1
+Front distance: 1
+
+Neural spike counts:
+Left DNp01: 46
+Right DNp01: 43
+
+Binary outputs:
+Left: 1
+Right: 1
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % python main.py
+
+--- RESULTS ---
+Sensor inputs:
+Left IR: 1
+Right IR: 1
+Front distance: 1
+
+Neural spike counts:
+Left DNp01: 46
+Right DNp01: 43
+
+Binary outputs:
+Left: 1
+Right: 1
+((.venv) ) chloect@Chloes-MacBook-Air-2 fly-project % 
