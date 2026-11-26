@@ -13,12 +13,15 @@
     ESP32 -> laptop: S,distance_cm,left_ir,right_ir
     Laptop -> ESP32: F, L, R, S
 */
-
+//ULTRASONIC SENSOR PINS
 const int TRIG_PIN = 5;
 const int ECHO_PIN = 18;
+
+//IR SENSORS PINS
 const int IR_LEFT_PIN = 32;
 const int IR_RIGHT_PIN = 33;
 
+//DRV8833 INPUT PINS
 const int AIN1 = 25;
 const int AIN2 = 26;
 const int BIN1 = 27;
@@ -53,16 +56,31 @@ float readDistanceCM() {
   return duration * 0.0343 / 2.0;
 }
 
-void setMotors(bool leftForward, bool rightForward,
-               bool leftOn, bool rightOn) {
+void setMotors(bool leftForward, bool rightForward, bool leftOn, bool rightOn) {
   digitalWrite(AIN1, leftOn && leftForward ? HIGH : LOW);
   digitalWrite(AIN2, leftOn && !leftForward ? HIGH : LOW);
   digitalWrite(BIN1, rightOn && rightForward ? HIGH : LOW);
   digitalWrite(BIN2, rightOn && !rightForward ? HIGH : LOW);
 }
 
-void stopMotors() {
+void moveForward() {
+  setMotors(true, true, true, true);
+}
+
+void reverse() {
   setMotors(true, true, false, false);
+}
+
+void stopMotors() {
+  setMotors(false, false, false, false);
+}
+
+void turnRight() {
+  setMotors(true, false, true, false);
+}
+
+void turnLeft() {
+  setMotors(false, true, false, true);
 }
 
 void applyCommand(char cmd, float distanceCM) {
@@ -74,9 +92,10 @@ void applyCommand(char cmd, float distanceCM) {
   }
 
   switch (cmd) {
-    case 'F': setMotors(true,  true,  true, true); break;
-    case 'L': setMotors(false, true,  true, true); break;
-    case 'R': setMotors(true,  false, true, true); break;
+    case 'F': driveForward(); break;
+    case 'L': turnLeft(); break;
+    case 'R': turnRight(); break;
+    case 'B': reverse(); break;
     default:  stopMotors(); break;
   }
 }
