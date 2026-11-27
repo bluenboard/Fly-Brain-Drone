@@ -1,4 +1,4 @@
-
+#include "SR04.h"
 /*
   FlyBrain robot: ESP32 sensor + motor controller
   Sensors:
@@ -19,7 +19,9 @@ const int ECHO_PIN = 18;
 
 //IR SENSORS PINS
 const int IR_LEFT_PIN = 32;
+const int LEFT_LED = 2;
 const int IR_RIGHT_PIN = 33;
+const int RIGHT_LED = 4;
 
 //DRV8833 INPUT PINS
 const int AIN1 = 25;
@@ -63,7 +65,7 @@ void setMotors(bool leftForward, bool rightForward, bool leftOn, bool rightOn) {
   digitalWrite(BIN2, rightOn && !rightForward ? HIGH : LOW);
 }
 
-void moveForward() {
+void forward() {
   setMotors(true, true, true, true);
 }
 
@@ -92,7 +94,7 @@ void applyCommand(char cmd, float distanceCM) {
   }
 
   switch (cmd) {
-    case 'F': driveForward(); break;
+    case 'F': forward(); break;
     case 'L': turnLeft(); break;
     case 'R': turnRight(); break;
     case 'B': reverse(); break;
@@ -121,15 +123,26 @@ void setup() {
 }
 
 void loop() {
+  int leftSideStatus = digitalRead(IRSensor); // Set the GPIO as Input
+  if (leftSideStatus == 1) { // Check if the pin high or not
+    
+  }
+  int leftSideStatus = digitalRead(IRSensor); // Set the GPIO as Input
+  if (leftSideStatus == 1) { // Check if the pin high or not
+    
+  }
   // Receive commands from Python
   while (Serial.available()) {
     char c = Serial.read();
     if (c == '\n' || c == '\r') {
       if (commandBuffer.length() > 0) {
         char cmd = commandBuffer.charAt(0);
-        if (cmd == 'F' || cmd == 'L' || cmd == 'R' || cmd == 'S') {
+        if (cmd == 'F' || cmd == 'L' || cmd == 'R' || cmd == 'S' || cmd == 'B') {
           currentCommand = cmd;
           lastCommand = millis();
+        }
+        else if (cmd == 'L' ) {
+          
         }
         commandBuffer = "";
       }
