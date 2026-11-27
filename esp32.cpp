@@ -68,11 +68,6 @@ void setMotors(bool leftForward, bool rightForward, bool leftOn, bool rightOn) {
 void forward() {
   setMotors(true, true, true, true);
 }
-
-void reverse() {
-  setMotors(true, true, false, false);
-}
-
 void stopMotors() {
   setMotors(false, false, false, false);
 }
@@ -97,7 +92,6 @@ void applyCommand(char cmd, float distanceCM) {
     case 'F': forward(); break;
     case 'L': turnLeft(); break;
     case 'R': turnRight(); break;
-    case 'B': reverse(); break;
     default:  stopMotors(); break;
   }
 }
@@ -137,12 +131,9 @@ void loop() {
     if (c == '\n' || c == '\r') {
       if (commandBuffer.length() > 0) {
         char cmd = commandBuffer.charAt(0);
-        if (cmd == 'F' || cmd == 'L' || cmd == 'R' || cmd == 'S' || cmd == 'B') {
+        if (cmd == 'F' || cmd == 'L' || cmd == 'R' || cmd == 'S') {
           currentCommand = cmd;
           lastCommand = millis();
-        }
-        else if (cmd == 'L' ) {
-          
         }
         commandBuffer = "";
       }
