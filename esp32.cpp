@@ -69,15 +69,15 @@ void forward() {
   setMotors(true, true, true, true);
 }
 void stopMotors() {
-  setMotors(false, false, true, true);
+  setMotors(false, false, false, false);
 }
 
 void turnRight() {
-  setMotors(true, false, true, true);
+  setMotors(true, false, true, false);
 }
 
 void turnLeft() {
-  setMotors(false, true, true, true);
+  setMotors(false, true, false, true);
 }
 
 void applyCommand(char cmd, float distanceCM) {
