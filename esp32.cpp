@@ -69,7 +69,7 @@ void forward() {
   setMotors(true, true, true, true);
 }
 void stopMotors() {
-  setMotors(false, false, false, false);
+  setMotors(false, false, true, true);
 }
 
 void turnRight() {
