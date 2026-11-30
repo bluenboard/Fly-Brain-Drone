@@ -16,3 +16,9 @@ Who is working on what -> contributers
 Pinout images:
 pin reference images
 
+plswork.py:
+main python code
+
+flyesp.ino:
+main c++ code
+
